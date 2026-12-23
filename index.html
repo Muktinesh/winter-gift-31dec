@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Для Nikxux - 31 декабря</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <canvas id="snow-canvas"></canvas>
+  <canvas id="confetti-canvas"></canvas>
+  <div class="film-grain"></div>
+
+  <!-- Декоративные элементы по бокам -->
+  <div class="side-decor" aria-hidden="true">
+    <span class="decor-item" style="top: 12%; left: 3%; transform: rotate(-18deg);">🫘</span>
+    <span class="decor-item" style="top: 28%; right: 4%; transform: rotate(22deg);">☕</span>
+    <span class="decor-item" style="top: 44%; left: 4%; transform: rotate(15deg);">✨</span>
+    <span class="decor-item" style="top: 58%; right: 3%; transform: rotate(-25deg);">🫘</span>
+    <span class="decor-item" style="top: 72%; left: 3.5%; transform: rotate(-12deg);">💜</span>
+    <span class="decor-item" style="top: 84%; right: 4%; transform: rotate(18deg);">❄️</span>
+  </div>
+
+  <!-- Мини-плеер -->
+  <div class="music-widget" id="music-widget">
+    <button class="music-btn" id="music-toggle" title="Включить / выключить трек">
+      <span class="music-icon" id="music-icon">▶</span>
+    </button>
+    <div class="music-info">
+      <span class="music-tag" id="music-tag">TOP TRACK • 75 PLAYS</span>
+      <span class="music-title" id="music-title">1985 - Bo Burnham</span>
+    </div>
+    <button class="next-track-btn" id="next-track-btn" title="Следующий трек">⏭</button>
+    <div class="equalizer" id="equalizer">
+      <span></span><span></span><span></span>
+    </div>
+    <audio id="bg-audio" loop>
+      <source src="music/1985.mp3" type="audio/mpeg" />
+    </audio>
+  </div>
+
+  <!-- ЭКРАН 1: ОБЛОЖКА -->
+  <header class="hero section fade-in">
+    <div class="container hero-content">
+      <span class="badge">31.12 // ДР И НОВЫЙ ГОД</span>
+      <h1 class="hero-title">С Днём Рождения,<br><span class="accent">Nikxux!</span></h1>
+      <p class="hero-subtitle">
+        Короче, решил сделать для тебя небольшую лабуду к 31 декабря. Без всяких банальных штук-дрюк просто то, что я в
+        тебе
+        люблю и что не хочется забывать❤️
+      </p>
+
+      <div class="counters-grid">
+        <div class="counter-card">
+          <span class="counter-label">общаемся с 5 июня 2025</span>
+          <div class="counter-value" id="chat-days">0</div>
+          <span class="counter-sub">дней знакомы</span>
+        </div>
+        <div class="counter-card highlight-card">
+          <span class="counter-label">встречаемся с 6 июля 2026</span>
+          <div class="counter-value" id="love-days">0</div>
+          <span class="counter-sub">дней вместе</span>
+        </div>
+      </div>
+
+      <a href="#details" class="scroll-down">листай ниже ↓</a>
+    </div>
+  </header>
+
+  <!-- ЭКРАН 2: ДЕТАЛИ, КОТОРЫЕ ДЕЛАЮТ ТЕБЯ ТОБОЙ -->
+  <section id="details" class="section fade-in">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-num">1 / О ТЕБЕ</span>
+        <h2>Детали, которые я в тебе обожаю</h2>
+      </div>
+
+      <div class="details-grid">
+        <article class="detail-card">
+          <div class="detail-icon">✨</div>
+          <h3>Твой смех и улыбка</h3>
+          <p>
+            Мне очень сильно нравится, когда ты смеёшься во всю голосину. А твоя улыбка - это самое лучшее, что я видел,
+            и эти глаза, наполненные радостью и счастьем.
+          </p>
+        </article>
+
+        <article class="detail-card">
+          <div class="detail-icon">🧣</div>
+          <h3>Твой стиль и рыжие волосы</h3>
+          <p>
+            Твой стиль - это та ещё красота: шарфы (когда увидел тебя в нём, внутри сразу стало так тепло), тот самый
+            берет - просто вау, белая блузка, футболка с заклёпками... Ты очень стараешься для своего образа, а твои
+            рыжие волосы - отдельный вид искусства.
+          </p>
+        </article>
+
+        <article class="detail-card">
+          <div class="detail-icon">🍈</div>
+          <h3>Наши видеозвонки</h3>
+          <p>
+            Обожаю проводить с тобой время по видеозвонку - особенно когда ты что-то готовишь или, помню, резала дыню,
+            там такие крутые кадры были вообще.
+          </p>
+        </article>
+
+        <article class="detail-card">
+          <div class="detail-icon">🦊</div>
+          <h3>Характер и целеустремлённость</h3>
+          <p>
+            Твой колкий характер и моменты, когда ты ведёшь себя как ребёнок - считаю это безумно милым. Я очень ценю
+            твоё терпение ко мне и твоё стремление к учёбе.
+          </p>
+        </article>
+        <article class="detail-card">
+          <div class="detail-icon">☕</div>
+          <h3>Кофейный вайб и мечты о бариста</h3>
+          <p>
+            Обожаю твою любовь к запаху кофе, мечту поработать бариста и твои духи Сабрины Карпентер с кофейными
+            нотками. Из-за расстояния я их пока не чувствовал вживую, но уверен, что это просто офигенно, и очень жду
+            момента, когда смогу обнять тебя и ощутить этот запах рядом.
+          </p>
+        </article>
+      </div>
+
+      <!-- Плёночная лента её стиля -->
+      <div class="filmstrip-wrapper">
+        <div class="filmstrip-label">КАДРЫ, КОТОРЫЕ Я ОБОЖАЮ (НАЖМИ, ЧТОБЫ УВЕЛИЧИТЬ)</div>
+        <div class="filmstrip">
+          <div class="film-frame zoomable" data-caption="Та самая белая блузка, очки и твои рыжие волосы ✨">
+            <img src="images/bloose.png" alt="Белая блузка и очки" />
+            <span>1 • Белая блузкауууу</span>
+          </div>
+          <div class="film-frame zoomable" data-caption="Твой вечерний стиль в кепи - отдельный вайб 🖤">
+            <img src="images/americanhoody.png" alt="Образ в кепи" />
+            <span>2 • Вечернии американвибе</span>
+          </div>
+          <div class="film-frame zoomable" data-caption="Наши уютные видеозвонки на кухне 🍈">
+            <img src="images/pradaprada.png" alt="Кадр с видеозвонка" />
+            <span>3 • Прадапрада</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="quote-box">
+        <p>
+          "Я ценю тебя не просто как какого-то человека, а как человека, с которым хотел бы построить свою жизнь и быть
+          счастливо вместе. Очень благодарен тебе за наши весёлые и даже грустные моменты, спасибо, что могу тебе
+          выговориться и ты поддержишь. Люблю тебя, в общем."
+        </p>
+      </div>
+
+      <!-- Генератор комплиментов без повода -->
+      <div class="compliment-box">
+        <button class="compliment-btn" id="compliment-btn">Нажми, если устала или грустно 💛</button>
+        <p class="compliment-text" id="compliment-text">
+          Нажми на кнопку, чтобы получить тёплое напоминание без всякого повода
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЭКРАН 3: НАШИ МОМЕНТЫ И АРТЕФАКТЫ -->
+  <section id="memories" class="section fade-in">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-num">2 / НАША ИСТОРИЯ</span>
+        <h2>Моменты, которые хочется сохранить</h2>
+        <p class="section-desc">
+          Очень ценю наши совместные просмотры фильмов и видосов, и особенно то, как мы проходили Half-Life 2 - знаю,
+          что для тебя это тоже особенный момент.
+        </p>
+      </div>
+
+      <div class="gallery-grid">
+        <!-- 1. Рыцарь -->
+        <div class="polaroid-card">
+          <div class="polaroid-img zoomable"
+            data-caption="Я в рыцарских доспехах - твой рисунок, который я безумно ценю❤️">
+            <img src="images/knight-art.png" alt="Рисунок в рыцарских доспехах" />
+          </div>
+          <div class="polaroid-body">
+            <span class="tag">Твой арт</span>
+            <h3>Я в рыцарских доспехах</h3>
+            <p>Я тебе очень благодарен за этот рисунок, мне безумно приятно, спасибо тебе❤️</p>
+          </div>
+        </div>
+
+        <!-- 2. Котик -->
+        <div class="polaroid-card">
+          <div class="polaroid-img zoomable" data-caption="Два рыжих солнышка с общим плейлистом в наушниках">
+            <img src="images/kitty-Nika.png" alt="На одной волне" />
+          </div>
+          <div class="polaroid-body">
+            <span class="tag">Лучший кадр</span>
+            <h3>На одной волне</h3>
+            <p>Два рыжих солнышка с общим плейлистом в наушниках.</p>
+          </div>
+        </div>
+
+        <!-- 3. Half-Life 2 -->
+        <div class="polaroid-card">
+          <div class="polaroid-img mc-collage">
+            <img src="images/hl2-face.png" class="zoomable"
+              data-caption="Наше кооп-прохождение Half-Life 2 - фиолетовый телепузик с монтировкой"
+              alt="Half-Life 2 Synergy 1" />
+            <img src="images/Hl2.png" class="zoomable"
+              data-caption="Гигантский Тинки-Винки за спиной у Аликс и легендарное A.I. Disabled 😄"
+              alt="Half-Life 2 Synergy 2" />
+          </div>
+          <div class="polaroid-body">
+            <span class="tag">Кооп-легенда</span>
+            <h3>Прохождение Half-Life 2</h3>
+            <p>Фиолетовый телепузик с монтировкой и гигантский Тинки-Винки за спиной у Аликс - навсегда в "сердечке".
+              Да,Ника?....</p>
+          </div>
+        </div>
+
+        <!-- 4. Прятки GMod -->
+        <div class="polaroid-card">
+          <div class="polaroid-img zoomable"
+            data-caption="Наш совместный вайб в прятках Garry's Mod - про в деле, ахахах">
+            <img src="images/hideandseek.png" alt="Прятки GMod" />
+          </div>
+          <div class="polaroid-body">
+            <span class="tag">GMod • Прятки</span>
+            <h3>Про в пряточках, ахахах</h3>
+            <p>Никто не найдёт, когда прячется настоящий мастер маскировки.</p>
+          </div>
+        </div>
+
+        <!-- 5. Discord аватар + Checkpoint -->
+        <div class="polaroid-card">
+          <div class="polaroid-img mc-collage">
+            <img src="images/discord-avatar.png" class="zoomable"
+              data-caption="Твой легендарный фиолетовый чудик из Discord" alt="Фиолетовый чудик из Discord" />
+            <img src="images/discord-checkpoint.png" class="zoomable"
+              data-caption="1 496 сообщений и 52 105 минут в войсе - наши бесконечные ночные посиделки❤️"
+              alt="Discord Checkpoint 52 105 минут" />
+          </div>
+          <div class="polaroid-body">
+            <span class="tag">Discord вайб • 52 105 мин</span>
+            <h3>Наши бесконечные войсы</h3>
+            <p>Тот самый фиолетовый чудик, 1 496 сообщений и больше 52 тысяч минут разговоров вдвоём.</p>
+          </div>
+        </div>
+
+        <!-- 6. Minecraft -->
+        <div class="polaroid-card">
+          <div class="polaroid-img mc-collage">
+            <img src="images/mc-3.png" class="zoomable" data-caption="Табличка " максим лох на самом видном месте"
+              alt="Minecraft табличка" />
+            <img src="images/mc-1.png" class="zoomable" data-caption="TupayaDura и Muktinesh в кубах"
+              alt="TupayaDura и Muktinesh" />
+          </div>
+          <div class="polaroid-body">
+          </div>
+          <div class="polaroid-body">
+            <span class="tag">Muktinesh &amp; TupayaDura</span>
+            <h3>Наши кубы и таблички</h3>
+            <p>Классика жанра: "максим лох" на самом видном месте в доме.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЭКРАН 4: КОНВЕРТ НА 31 ДЕКАБРЯ -->
+  <section id="letter" class="section fade-in">
+    <div class="container letter-section">
+      <div class="section-header">
+        <span class="section-num">3 / 31 ДЕКАБРЯ</span>
+        <h2>Письмо для тебя</h2>
+      </div>
+
+      <div class="envelope-wrapper" id="envelope-wrapper">
+        <div class="envelope" id="envelope">
+          <div class="envelope-seal" id="open-letter-btn">Нажми, чтобы открыть❤️</div>
+        </div>
+
+        <div class="letter-paper" id="letter-paper">
+          <div class="letter-header">
+            <span>31 декабря • Для Nikxux</span>
+            <button class="close-letter" id="close-letter-btn">Свернуть ✕</button>
+          </div>
+          <div class="letter-content">
+            <p>
+              Что уж тут, остаётся лишь поздравления и мои пожелания:
+            </p>
+            <p>
+              Желаю тебе в первую очередь <strong>здоровья</strong>, чтобы у тебя всё получалось и не расстраивали
+              близкие люди, чтобы всегда было кому высказаться и чтобы никто тебя никак не осуждал.
+            </p>
+            <p>
+              Конечно же - <strong>любви (моей)</strong>, сил, и чтобы вся усталость осталась в прошлом году и не было
+              проблем с учёбой.
+            </p>
+            <p class="letter-shout">
+              Нуууууу вот и всё:<br>
+              <strong>С ДНЁМ ВАРЕНЬЯЯЯ!</strong><br>
+              <span class="inside-joke">СИЛЬНЫМ ЖЕНЩИНАМ ТР... НЕ НУЖНЫ </span><br>
+              <strong>С НОВЫМ ГОДОМ ТЕБЯ, МИЛАААААЯ КИТЯЯЯ!❤️</strong>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Лайтбокс для увеличения фото -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightbox-close">✕</button>
+    <img class="lightbox-img" id="lightbox-img" src="" alt="" />
+    <p class="lightbox-caption" id="lightbox-caption"></p>
+  </div>
+
+  <footer class="footer">
+    <p>Сделано с любовью специально для Nikxux • 31.12</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
