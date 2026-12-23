@@ -172,7 +172,6 @@ function launchConfetti() {
     }));
     animateConfetti();
 }
-
 function animateConfetti() {
     cCtx.clearRect(0, 0, width, height);
     confettiParticles.forEach((p) => {
@@ -186,14 +185,15 @@ function animateConfetti() {
     });
     confettiParticles = confettiParticles.filter((p) => p.life > 0);
     if (confettiParticles.length > 0) requestAnimationFrame(animateConfetti);
-    document.querySelectorAll('.f2f-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-            const dialog = document.getElementById('f2f-dialog');
-            if (btn.dataset.reply === 'brian') {
-                dialog.textContent = '[SYSTEM] Включена новая серия Брайана. Уровень комфортика 667, скримеры больше не робят и мы ржем❤️';
-            } else {
-                dialog.textContent = '[SYSTEM] Дверь проверена, всё закрыто. В этой комнате только ты, кофе и спокойствие✨';
-            }
-        });
-    });
 }
+
+document.querySelectorAll('.f2f-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+        const dialog = document.getElementById('f2f-dialog');
+        if (btn.dataset.reply === 'brian') {
+            dialog.textContent = '[SYSTEM] Включена новая серия Брайана. Уровень комфортика 667, скримеры больше не робят и мы ржем❤️';
+        } else {
+            dialog.textContent = '[SYSTEM] Дверь проверена, всё закрыто. В этой комнате только ты, кофе и спокойствие✨';
+        }
+    });
+});

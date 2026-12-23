@@ -194,6 +194,8 @@ body {
   .envelope { height: 180px; }
   .letter-paper.open { padding: 20px; }
   .music-widget { top: auto; bottom: 12px; left: 12px; right: 12px; justify-content: space-between; padding: 8px 12px; }
+}
+
 /* Карточка в стиле Fears to Fathom */
 .f2f-card { background: #12161f; border: 1px solid rgba(130, 170, 255, 0.25); color: #e2e8f0; }
 .f2f-screen {
@@ -219,4 +221,3 @@ body {
 .f2f-card .tag { color: #60a5fa; }
 .f2f-card h3 { color: #f8fafc; }
 .f2f-card p { color: #94a3b8; }
-}
