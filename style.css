@@ -194,4 +194,29 @@ body {
   .envelope { height: 180px; }
   .letter-paper.open { padding: 20px; }
   .music-widget { top: auto; bottom: 12px; left: 12px; right: 12px; justify-content: space-between; padding: 8px 12px; }
+/* Карточка в стиле Fears to Fathom */
+.f2f-card { background: #12161f; border: 1px solid rgba(130, 170, 255, 0.25); color: #e2e8f0; }
+.f2f-screen {
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.22) 0px, rgba(0, 0, 0, 0.22) 1px, transparent 1px, transparent 3px), #0a0d14;
+  border-radius: 10px; padding: 16px; min-height: 245px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  font-family: 'JetBrains Mono', monospace; border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.f2f-top { display: flex; justify-content: space-between; font-size: 11px; color: #94a3b8; }
+.f2f-rec { color: #ef4444; font-weight: 700; animation: blinkRec 1.4s infinite; }
+@keyframes blinkRec { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+.f2f-dialog {
+  background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(255, 255, 255, 0.22);
+  padding: 10px 12px; font-size: 12px; line-height: 1.45; color: #f8fafc; margin: 12px 0;
+}
+.f2f-choices { display: flex; flex-direction: column; gap: 6px; }
+.f2f-btn {
+  background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #cbd5e1; font-family: 'JetBrains Mono', monospace; font-size: 11px;
+  padding: 7px 10px; text-align: left; cursor: pointer; transition: 0.2s;
+}
+.f2f-btn:hover { background: rgba(255, 255, 255, 0.16); color: #fff; border-color: #fff; }
+.f2f-card .tag { color: #60a5fa; }
+.f2f-card h3 { color: #f8fafc; }
+.f2f-card p { color: #94a3b8; }
 }
